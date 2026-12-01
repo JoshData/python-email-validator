@@ -102,8 +102,8 @@ class ValidatedEmail:
             and getattr(self, 'ascii_local_part', None) == getattr(other, 'ascii_local_part', None)
             and getattr(self, 'ascii_domain', None) == getattr(other, 'ascii_domain', None)
             and self.smtputf8 == other.smtputf8
-            and repr(sorted(self.mx) if getattr(self, 'mx', None) else None)
-            == repr(sorted(other.mx) if getattr(other, 'mx', None) else None)
+            and repr(sorted(self.mx or []) if getattr(self, 'mx', None) else None)
+            == repr(sorted(other.mx or []) if getattr(other, 'mx', None) else None)
             and getattr(self, 'mx_fallback_type', None) == getattr(other, 'mx_fallback_type', None)
             and getattr(self, 'display_name', None) == getattr(other, 'display_name', None)
         )
